@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quelques mots pour toi Mouhamadou Awal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bordeaux: #762d46;
+      --texte: #372830;
+      --papier: #fffaf5;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      padding: clamp(14px, 4vw, 40px);
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #fbebdf, #ebd2d9);
+      color: var(--texte);
+      font: 1.05rem/1.65 system-ui, sans-serif;
+    }
+
+    .lettre {
+      width: min(100%, 620px);
+      padding: clamp(20px, 5vw, 40px);
+      border: 1px solid #e6cdd4;
+      border-radius: 24px;
+      background: var(--papier);
+      box-shadow: 0 18px 55px #52253820;
+    }
+
+    .progression {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 26px;
+    }
+
+    .progression span {
+      height: 4px;
+      border-radius: 4px;
+      background: #e9d7dc;
+    }
+
+    .progression .active { background: var(--bordeaux); }
+
+    .photo {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      margin-bottom: 22px;
+      border-radius: 14px;
+      background: #f2e5e2;
+      object-fit: contain;
+    }
+
+    h1, h2 {
+      margin: 0 0 16px;
+      color: var(--bordeaux);
+      font: 500 clamp(1.9rem, 6vw, 3rem)/1.1 Georgia, serif;
+      text-wrap: balance;
+    }
+
+    p { margin: 0 0 16px; }
+
+    details {
+      margin-bottom: 8px;
+      padding: 10px 14px;
+      border: 1px solid #e6cdd4;
+      border-radius: 10px;
+    }
+
+    summary {
+      color: var(--bordeaux);
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    details p { margin: 8px 0 2px; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 24px;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 24px;
+      background: var(--bordeaux);
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.retour {
+      padding-inline: 10px;
+      background: transparent;
+      color: var(--bordeaux);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--bordeaux);
+      outline-offset: 4px;
+    }
+
+    .signature {
+      color: var(--bordeaux);
+      font: italic 1.35rem Georgia, serif;
+    }
+
+    .page { animation: apparition 350ms ease-out; }
+
+    @keyframes apparition {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="lettre">
+    <div class="progression" role="progressbar"
+         aria-label="Progression de la lettre"
+         aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Écran 1 — Photo d’accueil -->
+    <section class="page">
+      <img class="photo" src="photo-accueil.jpeg" alt="Ta photo">
+      <h1 tabindex="-1">Tu as deux minutes, mon amour ?</h1>
+      <p>
+        J’aimerais que tu puisses te voir comme je te vois, juste un instant.
+        Alors laisse-moi te dire ce que je vois quand je te regarde.
+      </p>
+      <nav aria-label="Navigation dans la lettre">
+        <button type="button" data-page="1">Je t’écoute</button>
+      </nav>
+    </section>
+
+    <!-- Écran 2 — Photo de la chemise -->
+    <section class="page" hidden>
+      <img class="photo" src="photo-chemise.jpeg"
+           alt="La photo que tu m’as envoyée ce jour-là">
+      <h2 tabindex="-1">Tu te souviens de cette chemise ?</h2>
+      <p>
+        Je me souviens du jour où je t’ai vu pour la première fois avec cette chemise,
+        sur cette image. Tu traversais alors une période critique et déterminante pour
+        ta carrière. Quand je regarde cette photo aujourd’hui, je repense à ce que tu
+        vivais ce jour-là, puis à tout le chemin que tu as parcouru depuis.
+      </p>
+      <p>
+        Quand je pense à tout ce que tu as traversé, je me dis que tu ne prends peut-être pas assez souvent
+        le temps de regarder le chemin que tu as fait. Moi, il m’impressionne. Et j’aimerais que tu sois aussi
+        fier de toi et que tu te dises, toi aussi,
+        <strong>« Je peux être fier de moi. »</strong>
+      </p>
+      <nav aria-label="Navigation dans la lettre">
+        <button type="button" data-page="2">Qu’est-ce que tu admires chez moi ?</button>
+        <button type="button" class="retour" data-page="0">Retour</button>
+      </nav>
+    </section>
+
+    <!-- Écran 3 — Trois mots à découvrir -->
+    <section class="page" hidden>
+      <h2 tabindex="-1">Tu sais ce qui me touche chez toi ?</h2>
+
+      <details>
+        <summary>Ta générosité</summary>
+        <p>
+          Tu sais te mettre à la place des autres et leur tendre la main avant même qu’ils te le demandent.
+        </p>
+      </details>
+
+      <details>
+        <summary>Ta maman</summary>
+        <p>
+          Je sais que tu ferais l’impossible pour ta maman.
+          Quand je vois à quel point elle compte pour toi,
+          je comprends encore mieux quel homme tu es.
+        </p>
+      </details>
+
+      <details>
+        <summary>Ton ambition</summary>
+        <p>
+          Tu es un bosseur, un visionnaire et un homme qui sait ce qu’il veut.
+          Tu te donnes les moyens de construire la vie dont tu rêves,
+          celle que tu mérites pleinement. Tu ne te contentes pas de rêver grand,
+          tu travailles chaque jour pour donner vie à tes ambitions.
+        </p>
+      </details>
+
+      <nav aria-label="Navigation dans la lettre">
+        <button type="button" data-page="3">Et qu’est-ce que tu imagines pour moi ?</button>
+        <button type="button" class="retour" data-page="1">Retour</button>
+      </nav>
+    </section>
+
+    <!-- Écran 4 — Le futur papa -->
+    <section class="page" hidden>
+      <h2 tabindex="-1">Tu sais pourquoi tu seras un très bon papa ?</h2>
+      <p>
+        Quand je vois comment tu prends soin des tiens, je t’imagine déjà
+        assis à côté de ton enfant un jour où ça ne va pas. Je t’imagine
+        prendre le temps de l’écouter et trouver les mots pour qu’il sente
+        qu’il peut compter sur toi.
+      </p>
+      <p><strong>J’en suis vraiment sûre, Awal. Tu seras un très bon papa.</strong></p>
+      <nav aria-label="Navigation dans la lettre">
+        <button type="button" data-page="4">Encore un petit mot</button>
+        <button type="button" class="retour" data-page="2">Retour</button>
+      </nav>
+    </section>
+
+    <!-- Écran 5 — Dernier mot et signature -->
+    <section class="page" hidden>
+      <h2 tabindex="-1">Pour les jours où tu doutes</h2>
+      <p>
+        Tu es un grand homme, mon amoureux. Je le vois dans ta façon d’aimer
+        les tiens, dans le chemin que tu as parcouru et dans l’homme
+        que tu deviens.
+      </p>
+      <p><strong>Sois fier de toi. Moi, je suis fière de toi. Et je t’aime.</strong></p>
+      <p class="signature">Avec tout mon amour</p>
+      <nav aria-label="Navigation dans la lettre">
+        <button type="button" data-page="0">Relire la lettre</button>
+        <button type="button" class="retour" data-page="3">Retour</button>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    const pages = document.querySelectorAll(".page");
+    const progression = document.querySelector(".progression");
+    const reperes = progression.querySelectorAll("span");
+
+    document.querySelectorAll("button[data-page]").forEach((bouton) => {
+      bouton.addEventListener("click", () => {
+        const pageChoisie = Number(bouton.dataset.page);
+
+        pages.forEach((page, index) => {
+          page.hidden = index !== pageChoisie;
+        });
+
+        reperes.forEach((repere, index) => {
+          repere.classList.toggle("active", index <= pageChoisie);
+        });
+
+        progression.setAttribute("aria-valuenow", pageChoisie + 1);
+        pages[pageChoisie].querySelector("h1, h2").focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      });
+    });
+  </script>
+</body>
+</html>
